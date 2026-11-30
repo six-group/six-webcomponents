@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Upcoming
+## 5.6.0-rc2 - 2026-12-01
 
 ### Added
 
