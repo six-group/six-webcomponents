@@ -20,6 +20,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `inline-block`, and has a darker border with rounded corners. Padding moved from the host to the
   card sections (use `--six-card-padding` to adjust it).
 
+### Fixed
+
+- `six-dialog`: The `six-dialog-request-close` event description no longer refers to a drawer.
+
 ## 5.6.0-rc1 - 2026-11-30
 
 ### Changed
