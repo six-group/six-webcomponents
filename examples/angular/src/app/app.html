@@ -25,8 +25,8 @@
   <six-sidebar slot="right-sidebar" position="right" [open]="rightSidebarOpen()">
     @for (task of tasks(); track task.id) {
     <six-card>
-      <h3>Task #{{ task.id }}</h3>
-      <p>{{ task.title }}</p>
+      <h3 slot="header">Task #{{ task.id }}</h3>
+      <p slot="header">{{ task.title }}</p>
     </six-card>
     }
   </six-sidebar>

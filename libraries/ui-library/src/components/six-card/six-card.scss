@@ -26,6 +26,7 @@
 .card__media,
 .card__header,
 .card__header__actions,
+.card__content,
 .card__footer,
 .card__footer__content,
 .card__footer__actions {
@@ -38,6 +39,7 @@
 
 .card--has-header .card__header,
 .card--has-header-actions .card__header__actions,
+.card--has-content .card__content,
 .card--has-footer .card__footer,
 .card--has-footer-content .card__footer__content,
 .card--has-footer-actions .card__footer__actions {
@@ -93,7 +95,6 @@
 }
 
 .card__content {
-  display: flex;
   flex-direction: column;
   gap: var(--six-spacing-small);
   padding: var(--six-card-padding);
@@ -123,4 +124,12 @@
     gap: var(--six-spacing-small);
     margin-left: auto;
   }
+}
+
+.card--has-header:not(.card--has-content) .card__header {
+  padding-bottom: var(--six-card-padding);
+}
+
+.card--has-footer:not(.card--has-content):not(.card--has-header) .card__footer {
+  padding-top: var(--six-card-padding);
 }

@@ -29,6 +29,7 @@ export class SixCard {
 
   @State() hasMedia = false;
   @State() hasHeader = false;
+  @State() hasContent = false;
   @State() hasHeaderActions = false;
   @State() hasFooter = false;
   @State() hasFooterActions = false;
@@ -43,6 +44,7 @@ export class SixCard {
   private handleSlotChange = () => {
     this.hasMedia = hasSlot(this.host, 'media');
     this.hasHeader = hasSlot(this.host, 'header');
+    this.hasContent = hasSlot(this.host);
     this.hasHeaderActions = hasSlot(this.host, 'header-actions');
     this.hasFooter = hasSlot(this.host, 'footer');
     this.hasFooterActions = hasSlot(this.host, 'footer-actions');
@@ -61,6 +63,7 @@ export class SixCard {
             'card--has-media': this.hasMedia,
             'card--has-header': this.hasHeader || this.hasHeaderActions,
             'card--has-header-actions': this.hasHeaderActions,
+            'card--has-content': this.hasContent,
             'card--has-footer': this.hasFooter || this.hasFooterActions,
             'card--has-footer-content': this.hasFooter,
             'card--has-footer-actions': this.hasFooterActions,
@@ -80,7 +83,7 @@ export class SixCard {
           </header>
 
           <div part="content" class="card__content">
-            <slot />
+            <slot onSlotchange={this.handleSlotChange} />
           </div>
 
           <footer part="footer" class="card__footer">

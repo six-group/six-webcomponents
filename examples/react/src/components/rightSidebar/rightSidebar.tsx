@@ -14,8 +14,8 @@ export function RightSidebar({ isOpen }: NavigationProps) {
     <SixSidebar slot="right-sidebar" position="right" open={isOpen} className={styles['right-sidebar']}>
       {tasks.map((task) => (
         <SixCard key={task.id} className={styles['task-card']}>
-          <h3>Task #{task.id}</h3>
-          <p>{task.title}</p>
+          <h3 slot="header">Task #{task.id}</h3>
+          <p slot="header">{task.title}</p>
         </SixCard>
       ))}
     </SixSidebar>

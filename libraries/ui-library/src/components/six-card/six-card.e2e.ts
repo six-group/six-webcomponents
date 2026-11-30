@@ -30,6 +30,35 @@ test.describe('six-card', () => {
     await expect(page.locator('six-card').locator('[part="media"]')).toBeVisible();
   });
 
+  test('should hide the content section when no default slot content is provided', async ({ page }) => {
+    await page.setContent(`
+      <six-card>
+        <img slot="media" src="${IMAGE_SRC}" alt="placeholder" />
+      </six-card>
+    `);
+
+    const card = page.locator('six-card');
+    await expect(card.locator('[part="media"]')).toBeVisible();
+    await expect(card.locator('[part="content"]')).toBeHidden();
+  });
+
+  test('should pad the header and footer towards the card edge when there is no content', async ({ page }) => {
+    await page.setContent(`
+      <six-card id="header-only">
+        <h3 slot="header">Title</h3>
+      </six-card>
+      <six-card id="footer-only">
+        <six-button slot="footer-actions">Action</six-button>
+      </six-card>
+    `);
+
+    const header = page.locator('#header-only').locator('[part="header"]');
+    const footer = page.locator('#footer-only').locator('[part="footer"]');
+    await expect(page.locator('#header-only').locator('[part="content"]')).toBeHidden();
+    await expect(header).not.toHaveCSS('padding-bottom', '0px');
+    await expect(footer).not.toHaveCSS('padding-top', '0px');
+  });
+
   test('should show the header when only a header slot is provided', async ({ page }) => {
     await page.setContent(`
       <six-card>
