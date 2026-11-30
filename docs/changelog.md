@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Upcoming
 
+## 5.6.0-rc1 - 2026-11-30
+
+### Changed
+
+- **⚠️Breaking**: Angular library now restricts a minimum version of Angular 21. Please upgrade your
+  application to Angular 21 or higher.
+
 ### Removed
 
 - Removed experimental Nuxt example app
