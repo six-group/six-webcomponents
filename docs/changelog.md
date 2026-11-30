@@ -19,6 +19,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   shadow by default (use the new `elevated` prop), is displayed as `block` instead of
   `inline-block`, and has a darker border with rounded corners. Padding moved from the host to the
   card sections (use `--six-card-padding` to adjust it).
+  
+## 5.6.0-rc1 - 2026-11-30
+
+### Changed
+
+- **⚠️Breaking**: Angular library now restricts a minimum version of Angular 21. Please upgrade your
+  application to Angular 21 or higher.
 
 ### Removed
 
