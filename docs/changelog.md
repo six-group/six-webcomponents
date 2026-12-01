@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Upcoming
+## 5.6.0-rc2 - 2026-12-01
 
 ### Added
 
@@ -19,6 +19,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   shadow by default (use the new `elevated` prop), is displayed as `block` instead of
   `inline-block`, and has a darker border with rounded corners. Padding moved from the host to the
   card sections (use `--six-card-padding` to adjust it).
+
+### Fixed
+
+- `six-dialog`: The `six-dialog-request-close` event description no longer refers to a drawer.
 
 ## 5.6.0-rc1 - 2026-11-30
 
