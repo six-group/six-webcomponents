@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Upcoming
+
+### Added
+
+- `ui-library-angular`: Support for Angular Signal Forms (experimental). The form components can be
+  bound with `[formField]` and display validation errors once a field is invalid and touched. The
+  new secondary entry point `@six-group/ui-library-angular/signals` provides the `sixSignalForm`
+  directive, the `focusFirstInvalidField()` helper, and the date validation rules `minDateIso`,
+  `maxDateIso`, `allowedDatesIso`, `minDate`, `maxDate` and `allowedDates`.
+
 ## 5.6.0-rc2 - 2026-12-01
 
 ### Added

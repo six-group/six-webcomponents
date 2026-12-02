@@ -238,6 +238,66 @@ Consult the
 [source code documentation](https://github.com/six-group/six-webcomponents/blob/main/libraries/ui-library-angular/src/lib/form/six-form.directive.ts)
 of the `SixFormDirective` and for a more flexible alternative, the `SixFormUtilDirective`.
 
+### <Badge type="warning" text="⚠️Experimental" /> Signal Forms
+
+The form components also work with
+[Angular Signal Forms](https://angular.dev/guide/forms/signals/overview) (`@angular/forms/signals`,
+experimental in Angular 21). Bind a field with the `[formField]` directive as you would on a native
+input. Signal Forms helpers live in the secondary entry point
+`@six-group/ui-library-angular/signals`.
+
+```ts
+import { form, FormField, minLength, required } from '@angular/forms/signals';
+import { UiLibraryAngularModule } from '@six-group/ui-library-angular';
+import { minDateIso, SixSignalFormDirective } from '@six-group/ui-library-angular/signals';
+
+@Component({
+  imports: [UiLibraryAngularModule, FormField, SixSignalFormDirective],
+  template: `
+    <form [sixSignalForm]="form" (sixSubmit)="onSubmit()">
+      <six-input label="Name" [formField]="form.name" />
+      <six-date label="Start" [formField]="form.start" />
+      <six-button [submit]="true">Submit</six-button>
+    </form>
+  `,
+})
+export class MyForm {
+  model = signal({ name: '', start: null as string | null });
+  form = form(this.model, (path) => {
+    required(path.name);
+    minLength(path.name, 2);
+    minDateIso(path.start, '2025-01-01');
+  });
+}
+```
+
+How Signal Forms differ from reactive forms:
+
+- **Errors** are shown once a field is invalid and touched. A field becomes touched on blur or when
+  the form is submitted. An error `message` defined in the schema, such as
+  `required(path.name, { message: '...' })`, takes precedence over the translated default message.
+- **Required asterisk:** Signal Forms bind the `required` state of a field directly to the
+  component, just like on native inputs. `required()` in the schema displays the asterisk, so the
+  `showAsteriskOnRequiredValidator` option is not needed. Do not bind `[required]` yourself.
+- **Constraints** such as `min()` and `max()` in the schema are bound to the components' `min` and
+  `max` properties. On a `six-range`, for example, they limit the selectable values.
+- **Validator directives:** the `min`, `max` and `allowedDates` validator directives of `six-date`,
+  `six-datepicker` and `six-input[type=number]` only apply to reactive and template-driven forms.
+  Signal Forms use schema rules instead: `minDateIso`, `maxDateIso` and `allowedDatesIso` for
+  `six-date`, and `minDate`, `maxDate` and `allowedDates` for `six-datepicker`. Use Angular's `min`
+  and `max` for numbers.
+- **Empty arrays:** `required()` does not treat an empty array as empty. For multi-selects and
+  checkbox groups, add a rule such as
+  `validate(path.tags, ({ value }) => (value().length ? undefined : requiredError()))`.
+- **Submit:** `sixSignalForm` is the Signal Forms counterpart of `sixForm`. It marks all fields as
+  touched, emits `sixSubmit` if the form is valid, and otherwise focuses the first invalid field. Do
+  not combine it with Angular's `[formRoot]`. If you prefer `[formRoot]` and the `submission` option
+  of `form()`, call `focusFirstInvalidField(form)` in `onInvalid`.
+
+See the
+[Signal Form example](https://github.com/six-group/six-webcomponents/tree/main/examples/angular/src/app/signal-form)
+for a complete form.
+
 ## Sidebar
 
 The library provides Angular Router integration for the sidebar component through a set of

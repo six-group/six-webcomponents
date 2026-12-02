@@ -53,8 +53,13 @@ export class SixUiLibraryValidators {
   }
 }
 
+/*
+ * The validator directives below apply to reactive and template-driven forms only. Angular Signal Forms
+ * (`[formField]`) ignore `NG_VALIDATORS`, use the validation rules of `@six-group/ui-library-angular/signals` instead.
+ */
+
 @Directive({
-  selector: 'six-datepicker[min]',
+  selector: 'six-datepicker[min]:not([formField])',
   providers: [{ provide: NG_VALIDATORS, useExisting: MinDateValidator, multi: true }],
   standalone: false,
 })
@@ -70,7 +75,7 @@ export class MinDateValidator implements Validator {
 }
 
 @Directive({
-  selector: 'six-datepicker[max]',
+  selector: 'six-datepicker[max]:not([formField])',
   providers: [{ provide: NG_VALIDATORS, useExisting: MaxDateValidator, multi: true }],
   standalone: false,
 })
@@ -86,7 +91,7 @@ export class MaxDateValidator implements Validator {
 }
 
 @Directive({
-  selector: 'six-datepicker[allowedDates]',
+  selector: 'six-datepicker[allowedDates]:not([formField])',
   providers: [{ provide: NG_VALIDATORS, useExisting: AllowedDatesValidator, multi: true }],
   standalone: false,
 })
@@ -98,7 +103,7 @@ export class AllowedDatesValidator implements Validator {
 }
 
 @Directive({
-  selector: 'six-date[min]',
+  selector: 'six-date[min]:not([formField])',
   providers: [{ provide: NG_VALIDATORS, useExisting: MinDateValidatorIso, multi: true }],
   standalone: false,
 })
@@ -114,7 +119,7 @@ export class MinDateValidatorIso implements Validator {
 }
 
 @Directive({
-  selector: 'six-date[max]',
+  selector: 'six-date[max]:not([formField])',
   providers: [{ provide: NG_VALIDATORS, useExisting: MaxDateValidatorIso, multi: true }],
   standalone: false,
 })
@@ -130,7 +135,7 @@ export class MaxDateValidatorIso implements Validator {
 }
 
 @Directive({
-  selector: 'six-date[allowedDates]',
+  selector: 'six-date[allowedDates]:not([formField])',
   providers: [{ provide: NG_VALIDATORS, useExisting: AllowedDatesValidatorIso, multi: true }],
   standalone: false,
 })
@@ -142,7 +147,7 @@ export class AllowedDatesValidatorIso implements Validator {
 }
 
 @Directive({
-  selector: 'six-input[type=number][min]',
+  selector: 'six-input[type=number][min]:not([formField])',
   providers: [{ provide: NG_VALIDATORS, useExisting: MinValidator, multi: true }],
   standalone: false,
 })
@@ -154,7 +159,7 @@ export class MinValidator implements Validator {
 }
 
 @Directive({
-  selector: 'six-input[type=number][max]',
+  selector: 'six-input[type=number][max]:not([formField])',
   providers: [{ provide: NG_VALIDATORS, useExisting: MaxValidator, multi: true }],
   standalone: false,
 })

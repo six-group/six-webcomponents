@@ -13,7 +13,8 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@six-group/ui-library-angular": ["../../libraries/ui-library-angular/dist/ui-library-angular"]
+      "@six-group/ui-library-angular": ["../../libraries/ui-library-angular/dist/ui-library-angular"],
+      "@six-group/ui-library-angular/signals": ["../../libraries/ui-library-angular/dist/ui-library-angular/signals"]
     }
   },
   "angularCompilerOptions": {

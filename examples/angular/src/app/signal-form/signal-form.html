@@ -1,0 +1,79 @@
+<h2>Signal Form Example</h2>
+
+<form class="grid-6" [sixSignalForm]="form" (sixSubmit)="onSubmit()">
+  <six-input class="column-span-2" label="First Name" type="text" [formField]="form.firstName" />
+  <six-input class="column-span-2" label="Last Name" type="text" [formField]="form.lastName" />
+  <six-select
+    (six-select-change)="countryQueryChanged($event)"
+    class="column-span-2"
+    label="Country"
+    [autocomplete]="true"
+    [clearable]="true"
+    [formField]="form.country"
+  >
+    @for (country of countryOptions(); track country) {
+    <six-menu-item value="{{ country }}">{{ country }}</six-menu-item>
+    }
+  </six-select>
+  <six-input class="column-span-2" label="Username" [formField]="form.username" [errorTextCount]="2" />
+  <six-input class="column-span-2" label="Email" type="email" [formField]="form.email" />
+  <six-input class="column-span-1" label="Age" type="number" [formField]="form.age" />
+  <six-range class="column-span-1" label="Height" [max]="100" [step]="1" [formField]="form.height" />
+  <six-input class="column-span-6" label="IBAN" [formField]="form.iban" />
+
+  <six-select class="column-span-2" label="Status" [clearable]="true" [formField]="form.status">
+    <six-menu-item value="enabled">Enabled</six-menu-item>
+    <six-menu-item value="disabled">Disabled</six-menu-item>
+    <six-menu-item value="temporary">Temporary</six-menu-item>
+  </six-select>
+
+  <six-select class="column-span-2" label="interests" [multiple]="true" [clearable]="true" [formField]="form.interests">
+    <six-menu-item value="sport">Sport</six-menu-item>
+    <six-menu-item value="music">Music</six-menu-item>
+    <six-menu-item value="movies">Movies</six-menu-item>
+  </six-select>
+
+  <six-group-label class="column-span-2" label="Employment">
+    <six-switch [formField]="form.internal">Internal</six-switch>
+  </six-group-label>
+
+  <six-date
+    class="column-span-3"
+    [min]="minDate"
+    [max]="maxDate"
+    [allowedDates]="weekendsOnly"
+    label="Date"
+    [formField]="form.date"
+  />
+
+  <six-timepicker class="column-span-3" label="Start time" [formField]="form.startTime" />
+
+  <six-group-label class="column-span-6" label="User Group">
+    <six-layout-grid [columns]="1">
+      <six-radio value="user" [formField]="form.userGroup">User</six-radio>
+      <six-radio value="developer" [formField]="form.userGroup">Developer</six-radio>
+      <six-radio value="admin" [formField]="form.userGroup">Administrator</six-radio>
+    </six-layout-grid>
+  </six-group-label>
+
+  <six-group-label class="column-span-6 checkbox-group" label="Privileges">
+    <six-layout-grid [columns]="1">
+      <six-checkbox value="read" six-checkbox-group [formField]="form.privileges">read</six-checkbox>
+      <six-checkbox value="write" six-checkbox-group [formField]="form.privileges">write</six-checkbox>
+      <six-checkbox value="delete" six-checkbox-group [formField]="form.privileges">delete</six-checkbox>
+    </six-layout-grid>
+  </six-group-label>
+
+  <six-textarea class="column-span-6" label="Description" [formField]="form.description" />
+  <six-checkbox class="column-span-6" [formField]="form.acceptsTerms">Accept to Terms and Condition</six-checkbox>
+
+  <six-button class="column-span-1" [submit]="true">Submit</six-button>
+  <six-button class="column-span-1" type="secondary" (click)="reset()">Reset</six-button>
+  <six-button class="column-span-1" type="link" (click)="fillValues()">Set Example Values</six-button>
+  <span class="column-span-4"></span>
+
+  <pre class="column-span-6">
+  Valid: {{ form().valid() }}
+
+  {{ model() | json }}</pre>
+</form>

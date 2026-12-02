@@ -97,7 +97,7 @@ function usernameValidator(control: AbstractControl): ValidationErrors | null {
   return { custom: { text: 'Username may only contain lowercase ascii characters.' } };
 }
 
-function countries(filter: string): string[] {
+export function countries(filter: string): string[] {
   if (!filter) {
     return [];
   }
