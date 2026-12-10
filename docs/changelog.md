@@ -15,8 +15,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- **⚠️Breaking**: Angular library now restricts a minimum version of Angular 21. Please upgrade your
-  application to Angular 21 or higher.
+- **⚠️Breaking**: Angular library now requires a minimum version of Angular 21.2.26. Please upgrade
+  your application to Angular 21.2.26 or higher.
+- Angular library: Component outputs are now typed with component-specific custom events (e.g.
+  `SixAlertCustomEvent<T>` instead of `CustomEvent<T>`), so `event.target` is correctly typed.
+- React library: Wrappers regenerated with `@stencil/react-output-target` 1.8.1.
+  `@six-group/ui-library` now additionally exports `./dist/components`.
+- Updated Stencil to 4.45.6.
 - `six-card`: Updated default appearance to match the design guidelines. The card no longer casts a
   shadow by default (use the new `elevated` prop), is displayed as `block` instead of
   `inline-block`, and has a darker border with rounded corners. Padding moved from the host to the
