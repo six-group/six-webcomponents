@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## 5.6.0-rc2 - 2026-12-01
+## 5.6.0 - 2026-12-16
 
 ### Added
 
@@ -15,6 +15,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **⚠️Breaking**: Angular library now requires a minimum version of Angular 21.2.26. Please upgrade
+  your application to Angular 21.2.26 or higher.
+- Angular library: Component outputs are now typed with component-specific custom events (e.g.
+  `SixAlertCustomEvent<T>` instead of `CustomEvent<T>`), so `event.target` is correctly typed.
+- React library: Wrappers regenerated with `@stencil/react-output-target` 1.8.1.
+  `@six-group/ui-library` now additionally exports `./dist/components`.
+- Updated Stencil to 4.45.6.
 - `six-card`: Updated default appearance to match the design guidelines. The card no longer casts a
   shadow by default (use the new `elevated` prop), is displayed as `block` instead of
   `inline-block`, and has a darker border with rounded corners. Padding moved from the host to the
@@ -23,20 +30,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - `six-dialog`: The `six-dialog-request-close` event description no longer refers to a drawer.
-
-## 5.6.0-rc1 - 2026-11-30
-
-### Changed
-
-- **⚠️Breaking**: Angular library now restricts a minimum version of Angular 21. Please upgrade your
-  application to Angular 21 or higher.
-
-### Removed
-
-- Removed experimental Nuxt example app
-
-### Fixed
-
 - `six-button`: The label padding (`button--has-label`) is now applied when the label text is set
   after the button has loaded, e.g. an interpolated label in Angular (`{{ label }}`). Prefix and
   suffix content added later is detected as well.
@@ -47,6 +40,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the group no longer stays rendered as a link or as childless.
 - `six-tile`: Content for the `icon` and `label` slots added after the tile has loaded is now
   rendered.
+
+### Removed
+
+- Removed experimental Nuxt example app
 
 ## 5.5.2 - 2026-10-15
 
